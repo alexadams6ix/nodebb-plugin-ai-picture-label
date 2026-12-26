@@ -10,8 +10,7 @@
 		{ "hook": "filter:uploadStored", "method": "onStored" },
 		{ "hook": "filter:parse.post", "method": "onPost", "priority": 90 },
 		{ "hook": "filter:parse.raw", "method": "onText", "priority": 90 },
-		{ "hook": "action:settings.set", "method": "onSettings" },
-		{ "hook": "action:config.set", "method": "onConfig" }
+		{ "hook": "action:settings.set", "method": "onSettings" }
 	],
 	"scss": ["scss/label.scss"],
 	"modules": {

@@ -9,6 +9,7 @@ const winston = require.main.require('winston');
 const db = require.main.require('./src/database');
 const meta = require.main.require('./src/meta');
 const postCache = require.main.require('./src/posts/cache');
+const pubsub = require.main.require('./src/pubsub');
 const routeHelpers = require.main.require('./src/routes/helpers');
 const translator = require.main.require('./src/translator');
 const user = require.main.require('./src/user');
@@ -33,6 +34,13 @@ plugin.init = async function ({ router }) {
 		const keys = ['intro', 'words-generated', 'words-altered', 'only-generated', 'generated', 'altered'];
 		const words = await Promise.all(keys.map(key => say(key, acpLang)));
 		res.render(`admin/plugins/${ID}`, { title: NAME, say: Object.fromEntries(keys.map((key, i) => [key, words[i]])) });
+	});
+
+	// Posts are kept ready to show: in another language they have to be made again.
+	pubsub.on('config:update', ({ defaultLang }) => {
+		if (defaultLang) {
+			postCache.reset();
+		}
 	});
 };
 
@@ -86,15 +94,9 @@ plugin.onPost = async function (data) {
 
 plugin.onText = async html => await label(html);
 
-/** Posts are kept ready to show: with new words they have to be made again. */
+/** The same goes for other words. */
 plugin.onSettings = async function ({ plugin: id }) {
 	if (id === ID) {
-		postCache.reset();
-	}
-};
-
-plugin.onConfig = async function ({ config }) {
-	if (config && config.defaultLang) {
 		postCache.reset();
 	}
 };
