@@ -3,7 +3,7 @@
 Many programs that make pictures with AI write that into the file. This plugin reads the mark when somebody uploads a
 picture to your forum and writes a line under it: "Made with AI" or "Changed with AI".
 
-![A topic with two pictures. Under the first stands "Made with AI", under the second "Changed with AI".](docs/topic.png)
+![Two pictures in a topic. Under the first stands "Made with AI", under the second "Changed with AI".](https://raw.githubusercontent.com/alexadams6ix/nodebb-plugin-ai-picture-label/main/docs/topic.png)
 
 NodeBB removes all notes from uploaded pictures, which is good for privacy: a phone writes down where a photo was taken.
 The AI mark goes with them. The plugin looks at the file a moment earlier, while the mark is still there.
@@ -12,7 +12,8 @@ It needs no key and no outside service. Nothing leaves your server.
 
 ## Install
 
-In the admin panel, open Extend > Plugins, look for `ai-picture-label`, then install and activate it. Or on the server:
+In the admin panel, open Plugins > Install Plugins, look for `ai-picture-label`, then install and activate it. Or on the
+server:
 
 ```bash
 npm install nodebb-plugin-ai-picture-label
@@ -35,7 +36,7 @@ It reads JPEG, PNG, WebP and AVIF. Hold the mouse over the line to see which mar
 
 ## Settings
 
-Extend > AI Picture Label lets you write your own words for the two lines. A switch turns the line off for pictures that
+Plugins > AI Picture Label lets you write your own words for the two lines. A switch turns the line off for pictures that
 were only changed with AI, for example a photo with a new background. Without your own words, the line is in the default
 language of your forum: English, German, French, Spanish, Italian, Dutch or Brazilian Portuguese.
 
@@ -47,8 +48,8 @@ language of your forum: English, German, French, Spanish, Italian, Dutch or Braz
 - Pictures that were on your forum before the plugin have lost their mark already.
 - It works with NodeBB's own storage. When another plugin sends uploads to S3, Imgur or a similar place, there is no line
   yet.
-- In the European Union, whoever shows a deepfake has to say so. This plugin helps with pictures that carry a mark. It
-  does not do that duty for your members.
+- It does not settle a legal duty. The European Union's rules on deepfakes, for example, apply to the people who make and
+  publish them, with or without this line.
 
 ## Develop
 

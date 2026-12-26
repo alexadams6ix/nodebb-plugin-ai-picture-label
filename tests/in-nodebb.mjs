@@ -119,7 +119,10 @@ await check('people see the lines in the browser, under the picture', async () =
 	}));
 	assert.ok(gaps.every(gap => gap >= 0 && gap < 24), `gaps ${gaps}`);
 	await page.screenshot({ path: path.join(shots, 'topic.png') });
+	await (await page.$('[component="post/content"]')).screenshot({ path: path.join(shots, 'post.png') });
 	await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
+	await page.$eval('[component="post/content"] .ai-picture-label', line => line.scrollIntoView({ block: 'center' }));
+	await new Promise((resolve) => { setTimeout(resolve, 600); });
 	await page.screenshot({ path: path.join(shots, 'topic-phone.png') });
 	await page.setViewport({ width: 1280, height: 900, deviceScaleFactor: 2 });
 });
