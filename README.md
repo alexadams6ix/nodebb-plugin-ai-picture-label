@@ -3,7 +3,7 @@
 Many programs that make pictures with AI write that into the file. This plugin reads the mark when somebody uploads a
 picture to your forum and writes a line under it: "Made with AI" or "Changed with AI".
 
-![Two pictures in a topic. Under the first stands "Made with AI", under the second "Changed with AI".](https://raw.githubusercontent.com/alexadams6ix/nodebb-plugin-ai-picture-label/main/docs/topic.png)
+![Two pictures in a topic. Under the first stands "Made with AI", under the second "Changed with AI".](https://raw.githubusercontent.com/alexadams6ix/nodebb-plugin-ai-picture-label/main/docs/topic.jpg)
 
 NodeBB removes all notes from uploaded pictures, which is good for privacy: a phone writes down where a photo was taken.
 The AI mark goes with them. The plugin looks at the file a moment earlier, while the mark is still there.

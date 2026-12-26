@@ -102,6 +102,14 @@ await check('a picture from another website and one with a made-up name get no l
 	assert.deepEqual(linesOf(html), ['', '']);
 });
 
+await check('a chat message shows the line too', async () => {
+	const { uid } = (await post('/api/v3/users', { username: 'robin', password: process.env.FORUM_PASSWORD })).response;
+	const { roomId } = (await post('/api/v3/chats', { uids: [uid] })).response;
+	await post(`/api/v3/chats/${roomId}`, { message: `![room](${urls['room.jpg']}) ![mine](${urls['plain.png']})` });
+	const { messages } = (await call(`/api/v3/chats/${roomId}/messages`)).response;
+	assert.deepEqual(linesOf(messages.at(-1).content), [expected[0], '']);
+});
+
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const page = await browser.newPage();
 const errors = [];
@@ -148,4 +156,4 @@ await check('the settings page saves other words, and old posts show them at onc
 
 await check('no error in the browser', () => assert.deepEqual(errors, []));
 await browser.close();
-console.log(`${done} of 9 checks passed in NodeBB ${version}`);
+console.log(`${done} of 10 checks passed in NodeBB ${version}`);

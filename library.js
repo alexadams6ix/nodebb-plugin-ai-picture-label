@@ -94,7 +94,7 @@ plugin.onPost = async function (data) {
 
 plugin.onText = async html => await label(html);
 
-/** The same goes for other words. */
+/** With other words, posts have to be made again as well. */
 plugin.onSettings = async function ({ plugin: id }) {
 	if (id === ID) {
 		postCache.reset();
