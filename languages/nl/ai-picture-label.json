@@ -1,0 +1,10 @@
+{
+	"title": "AI-label bij afbeeldingen",
+	"generated": "Gemaakt met AI",
+	"altered": "Bewerkt met AI",
+	"source": "Dat staat in het bestand",
+	"intro": "Veel programma's schrijven in een afbeelding dat die met AI is gemaakt. Deze plugin leest dat merk wanneer iemand een afbeelding uploadt en toont het onder de afbeelding. Afbeeldingen zonder merk krijgen geen regel.",
+	"words-generated": "Tekst onder een afbeelding die met AI is gemaakt",
+	"words-altered": "Tekst onder een afbeelding die met AI is bewerkt",
+	"only-generated": "Geen regel onder afbeeldingen die alleen met AI zijn bewerkt"
+}

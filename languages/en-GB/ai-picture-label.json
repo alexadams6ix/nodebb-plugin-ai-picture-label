@@ -1,0 +1,10 @@
+{
+	"title": "AI Picture Label",
+	"generated": "Made with AI",
+	"altered": "Changed with AI",
+	"source": "The picture file says so",
+	"intro": "Many programs write into a picture that it was made with AI. This plugin reads that mark when somebody uploads a picture and shows it as a line under the picture. Pictures without a mark get no line.",
+	"words-generated": "Words under a picture that was made with AI",
+	"words-altered": "Words under a picture that was changed with AI",
+	"only-generated": "No line under pictures that were only changed with AI"
+}

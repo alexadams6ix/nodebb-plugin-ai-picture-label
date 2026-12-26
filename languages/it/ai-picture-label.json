@@ -1,0 +1,10 @@
+{
+	"title": "Etichetta IA sulle immagini",
+	"generated": "Creato con l'IA",
+	"altered": "Modificato con l'IA",
+	"source": "Lo dice il file dell'immagine",
+	"intro": "Molti programmi scrivono in un'immagine che è stata creata con l'IA. Questo plugin legge il segno quando qualcuno carica un'immagine e lo mostra sotto l'immagine. Le immagini senza segno non hanno alcuna riga.",
+	"words-generated": "Testo sotto un'immagine creata con l'IA",
+	"words-altered": "Testo sotto un'immagine modificata con l'IA",
+	"only-generated": "Nessuna riga sotto le immagini solo modificate con l'IA"
+}

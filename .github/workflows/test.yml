@@ -1,0 +1,83 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  reader:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 24]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --test
+
+  in-nodebb:
+    name: In NodeBB ${{ matrix.nodebb }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        nodebb: [v3.12.9, v4.0.6, v4.17.3]
+    services:
+      redis:
+        image: redis:8
+        ports: ['6379:6379']
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      FORUM: http://127.0.0.1:4567
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: plugin
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Get NodeBB
+        run: |
+          git clone -q --depth 1 --branch ${{ matrix.nodebb }} https://github.com/NodeBB/NodeBB.git nodebb
+          cd nodebb
+          cp install/package.json package.json
+          npm install --omit=dev --no-audit --no-fund
+      - name: Install the plugin as a package
+        run: |
+          (cd plugin && npm pack)
+          cd nodebb
+          npm install --omit=dev --no-audit --no-fund ../plugin/nodebb-plugin-ai-picture-label-*.tgz
+      - name: Set up a forum with the plugin
+        working-directory: nodebb
+        run: |
+          export PASSWORD=$(openssl rand -hex 12)
+          echo "FORUM_PASSWORD=$PASSWORD" >> "$GITHUB_ENV"
+          node app --setup="$(node -p 'JSON.stringify({
+            url: process.env.FORUM, secret: "only-for-this-test",
+            "admin:username": "admin", "admin:email": "admin@example.org",
+            "admin:password": process.env.PASSWORD, "admin:password:confirm": process.env.PASSWORD,
+            database: "redis", "redis:host": "127.0.0.1", "redis:port": 6379, "redis:password": "", "redis:database": 0,
+          })')"
+          node nodebb activate nodebb-plugin-ai-picture-label
+          node nodebb build
+      - name: Use it
+        run: |
+          (cd nodebb && NODE_ENV=production node app.js > ../forum.log 2>&1 &)
+          for i in $(seq 60); do curl -sf "$FORUM/api/config" > /dev/null && break; sleep 1; done
+          cd plugin && npm install --no-save --no-audit --no-fund puppeteer-core
+          node tests/in-nodebb.mjs "$FORUM" ../nodebb ../shots
+      - name: What the forum said
+        if: always()
+        run: tail -n 60 forum.log
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: shots-${{ matrix.nodebb }}
+          path: shots
+          if-no-files-found: ignore

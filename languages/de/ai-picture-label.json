@@ -1,0 +1,10 @@
+{
+	"title": "KI-Hinweis an Bildern",
+	"generated": "Mit KI erstellt",
+	"altered": "Mit KI verändert",
+	"source": "Das steht in der Bilddatei",
+	"intro": "Viele Programme schreiben in ein Bild, dass es mit KI erstellt wurde. Dieses Plugin liest den Vermerk, wenn jemand ein Bild hochlädt, und zeigt ihn als Zeile unter dem Bild. Bilder ohne Vermerk bekommen keine Zeile.",
+	"words-generated": "Text unter einem Bild, das mit KI erstellt wurde",
+	"words-altered": "Text unter einem Bild, das mit KI verändert wurde",
+	"only-generated": "Keine Zeile unter Bildern, die nur mit KI verändert wurden"
+}

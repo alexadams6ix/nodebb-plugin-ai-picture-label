@@ -1,0 +1,10 @@
+{
+	"title": "Aviso de IA en imágenes",
+	"generated": "Creado con IA",
+	"altered": "Modificado con IA",
+	"source": "Lo dice el archivo de la imagen",
+	"intro": "Muchos programas escriben dentro de una imagen que se hizo con IA. Este plugin lee esa marca cuando alguien sube una imagen y la muestra debajo. Las imágenes sin marca no llevan línea.",
+	"words-generated": "Texto debajo de una imagen creada con IA",
+	"words-altered": "Texto debajo de una imagen modificada con IA",
+	"only-generated": "Sin línea debajo de las imágenes solo modificadas con IA"
+}

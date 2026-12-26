@@ -1,0 +1,10 @@
+{
+	"title": "Mention IA sur les images",
+	"generated": "Créé avec l'IA",
+	"altered": "Modifié avec l'IA",
+	"source": "Indiqué dans le fichier de l'image",
+	"intro": "Beaucoup de programmes écrivent dans une image qu'elle a été créée avec l'IA. Ce plugin lit cette mention quand quelqu'un envoie une image et l'affiche sous l'image. Les images sans mention n'ont pas de ligne.",
+	"words-generated": "Texte sous une image créée avec l'IA",
+	"words-altered": "Texte sous une image modifiée avec l'IA",
+	"only-generated": "Aucune ligne sous les images seulement modifiées avec l'IA"
+}

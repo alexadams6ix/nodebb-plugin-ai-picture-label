@@ -1,0 +1,16 @@
+{
+	"name": "nodebb-plugin-ai-picture-label",
+	"version": "1.0.0",
+	"description": "Shows \"Made with AI\" under pictures whose file says so. No key, no outside service.",
+	"keywords": ["nodebb", "nodebb-plugin", "plugin", "ai", "ai-label", "images", "c2pa", "content-credentials", "iptc", "metadata"],
+	"homepage": "https://platform.imagera.ai/docs/integrations#nodebb",
+	"bugs": "https://github.com/alexadams6ix/nodebb-plugin-ai-picture-label/issues",
+	"repository": { "type": "git", "url": "git+https://github.com/alexadams6ix/nodebb-plugin-ai-picture-label.git" },
+	"license": "MIT",
+	"author": "imagera.ai Team (https://imagera.ai/)",
+	"main": "library.js",
+	"files": ["library.js", "plugin.json", "lib", "public", "scss", "templates", "languages", "CHANGELOG.md"],
+	"scripts": { "test": "node --test" },
+	"engines": { "node": ">=20" },
+	"nbbpm": { "compatibility": "^3.12.0 || ^4.0.0" }
+}
