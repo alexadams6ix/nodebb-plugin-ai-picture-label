@@ -35,7 +35,8 @@ const post = async (address, body) => await call(address, {
 });
 async function upload(name) {
 	const form = new FormData();
-	form.append('files[]', new File([fs.readFileSync(new URL(name, pictures))], name));
+	const type = `image/${name.split('.').pop().replace('jpg', 'jpeg')}`;
+	form.append('files[]', new File([fs.readFileSync(new URL(name, pictures))], name, { type }));
 	return (await post('/api/post/upload', form)).response.images[0].url;
 }
 const topic = async (title, content) => (await post('/api/v3/topics', { cid: 2, title, content })).response.tid;
@@ -86,6 +87,16 @@ await check('a picture that NodeBB made smaller keeps its line', () => {
 	assert.match(urls['wide.jpg'], /-resized\.jpg$/);
 });
 
+await check('the line follows the language of the forum, and is English in a language the plugin does not know', async () => {
+	const words = { de: 'Mit KI erstellt', ja: 'Made with AI', 'en-GB': 'Made with AI' };
+	for (const [value, line] of Object.entries(words)) {
+		await call('/api/v3/admin/settings/defaultLang', {
+			method: 'PUT', body: JSON.stringify({ value }), headers: { ...await token(), 'content-type': 'application/json' },
+		});
+		assert.equal(linesOf(await shown(tid))[0].split(' | ')[0], line, value);
+	}
+});
+
 await check('a picture from another website and one with a made-up name get no line', async () => {
 	const html = await shown(await topic('Pictures from elsewhere', `![a](https://example.com/assets/uploads/files/${path.posix.basename(urls['room.jpg'])}) ![b](/assets/uploads/files/1-nobody.png)`));
 	assert.deepEqual(linesOf(html), ['', '']);
@@ -118,7 +129,8 @@ await check('the settings page saves other words, and old posts show them at onc
 	await page.waitForSelector('#generated');
 	await page.screenshot({ path: path.join(shots, 'settings.png') });
 	const settingsText = (await text('.ai-picture-label-settings')).join(' ');
-	assert.ok(!settingsText.includes('[['), `not translated: ${settingsText}`);
+	assert.match(settingsText, /Many programs write into a picture that it was made with AI\./);
+	assert.ok(!settingsText.includes('[['), settingsText);
 	await page.type('#generated', 'AI picture <3');
 	await page.click('#onlyGenerated');
 	await page.click('#save');
@@ -133,4 +145,4 @@ await check('the settings page saves other words, and old posts show them at onc
 
 await check('no error in the browser', () => assert.deepEqual(errors, []));
 await browser.close();
-console.log(`${done} of 8 checks passed in NodeBB ${version}`);
+console.log(`${done} of 9 checks passed in NodeBB ${version}`);

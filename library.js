@@ -11,11 +11,13 @@ const meta = require.main.require('./src/meta');
 const postCache = require.main.require('./src/posts/cache');
 const routeHelpers = require.main.require('./src/routes/helpers');
 const translator = require.main.require('./src/translator');
+const user = require.main.require('./src/user');
 
 const aiMark = require('./lib/ai-mark');
 const { addLabels, pictureNames } = require('./lib/label');
 
 const ID = 'ai-picture-label';
+const NAME = 'AI Picture Label';
 const keyOf = name => `${ID}:${name}`;
 
 /** Marks of pictures that are on their way in: the path of the file as it arrived, and its mark. */
@@ -25,13 +27,17 @@ const MOST_ARRIVING = 1000;
 const plugin = module.exports;
 
 plugin.init = async function ({ router }) {
-	routeHelpers.setupAdminPageRoute(router, `/admin/plugins/${ID}`, (req, res) => {
-		res.render(`admin/plugins/${ID}`, { title: '[[ai-picture-label:title]]' });
+	routeHelpers.setupAdminPageRoute(router, `/admin/plugins/${ID}`, async (req, res) => {
+		// Templates name their words in one way up to NodeBB 4.14 and in another way since. Words that are ready work in both.
+		const { acpLang } = await user.getSettings(req.uid);
+		const keys = ['intro', 'words-generated', 'words-altered', 'only-generated', 'generated', 'altered'];
+		const words = await Promise.all(keys.map(key => say(key, acpLang)));
+		res.render(`admin/plugins/${ID}`, { title: NAME, say: Object.fromEntries(keys.map((key, i) => [key, words[i]])) });
 	});
 };
 
 plugin.addToMenu = async function (header) {
-	header.plugins.push({ route: `/plugins/${ID}`, icon: 'fa-tag', name: '[[ai-picture-label:title]]' });
+	header.plugins.push({ route: `/plugins/${ID}`, icon: 'fa-tag', name: NAME });
 	return header;
 };
 
@@ -87,6 +93,16 @@ plugin.onSettings = async function ({ plugin: id }) {
 	}
 };
 
+plugin.onConfig = async function ({ config }) {
+	if (config && config.defaultLang) {
+		postCache.reset();
+	}
+};
+
+async function say(key, language) {
+	return await translator.translate(`[[ai-picture-label:${key}]]`, language || meta.config.defaultLang || 'en-GB');
+}
+
 async function label(html) {
 	const names = pictureNames(html, nconf.get('url'));
 	if (!names.length) {
@@ -97,11 +113,10 @@ async function label(html) {
 		return html;
 	}
 	const settings = await meta.settings.get(ID);
-	const word = async key => settings[key] || await translator.translate(`[[ai-picture-label:${key}]]`, meta.config.defaultLang || 'en-GB');
 	const words = {
-		generated: await word('generated'),
-		altered: settings.onlyGenerated === 'on' ? '' : await word('altered'),
-		source: await word('source'),
+		generated: settings.generated || await say('generated'),
+		altered: settings.onlyGenerated === 'on' ? '' : settings.altered || await say('altered'),
+		source: await say('source'),
 	};
 	return addLabels(html, nconf.get('url'), new Map(names.map((name, i) => [name, marks[i]])), words);
 }
