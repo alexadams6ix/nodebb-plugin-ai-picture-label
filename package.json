@@ -1,6 +1,6 @@
 {
 	"name": "nodebb-plugin-ai-picture-label",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"description": "Shows \"Made with AI\" under pictures whose file says so. No key, no outside service.",
 	"keywords": ["nodebb", "nodebb-plugin", "plugin", "ai", "ai-label", "images", "c2pa", "content-credentials", "iptc", "metadata"],
 	"homepage": "https://platform.imagera.ai/docs/integrations#nodebb",

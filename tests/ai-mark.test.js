@@ -140,6 +140,7 @@ test('files made to keep a server busy are read quickly', () => {
 		'ten packets that unpack to 160 MB': png(chunk('zTXt', `XML:com.adobe.xmp\0\0${pack(' '.repeat(16_000_000))}`).repeat(10)),
 		'a million labels': png(chunk('zTXt', `AIGC\0\0${pack('"Label"\x78\xFF'.repeat(1_000_000))}`)),
 		'a million source types': png(chunk('caBX', 'digitalSourceType\x78\xFF'.repeat(800_000))),
+		'a thousand notes that are one byte too long': png(chunk('zTXt', `parameters\0\0${pack(' '.repeat(16 * 1024 * 1024 + 1))}`).repeat(1000)),
 		'a note that unpacks to 200 MB': png(chunk('zTXt', `prompt\0\0${pack('\0'.repeat(200_000_000))}`)),
 	};
 	for (const [name, file] of Object.entries(files)) {
